@@ -6,9 +6,9 @@ def criar_tabela():
         try:
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS produtos (
-                id SERIAL PRIMARY PRIMARY KEY,
+                id SERIAL PRIMARY KEY,
                 nome TEXT NOT NULL,
-                categoria TEXT NOT NULL
+                categoria TEXT NOT NULL,
                 preco REAL NOT NULL,
                 quantidade INTEGER 
                 )
@@ -20,13 +20,13 @@ def criar_tabela():
             cursor.close()
             conexao.commit()
 
-def cadastrar_produtos(nome,origem,valor,):
+def cadastrar_produtos(produtos,categoria,valor,nota):
     conexao, cursor = conector()
     if conexao:
         try:
             cursor.execute(
-              "INSERT INTO filmes(nome,origem,valor)VALUES(%s,%s,%s,%s)",
-              (nome,origem,valor)
+              "INSERT INTO produtos(produtos,categoria,valor,nota)VALUES(%s,%s,%s,%s)",
+              (produtos,categoria,valor,nota)
               )
             conexao.commit()
         except Exception as erro:
@@ -34,6 +34,21 @@ def cadastrar_produtos(nome,origem,valor,):
         finally:
             cursor.close()
             conexao.commit()
-        
+
+def listar_produtos():
+    conexao, cursor = conector()
+    if conexao:
+        try:
+            cursor.execute(
+                "SELECT*FROM produtos ORDER BY id"
+                )
+            return cursor.fetchall()
+        except Exception as erro:
+            print(f"Erro ao listar os produtos {erro}")
+            return []
+        finally:
+            cursor.close()
+            conexao.commit()
+
 
 
