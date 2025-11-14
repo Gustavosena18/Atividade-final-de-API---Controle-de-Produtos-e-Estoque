@@ -20,4 +20,20 @@ def criar_tabela():
             cursor.close()
             conexao.commit()
 
+def cadastrar_produtos(nome,origem,valor,):
+    conexao, cursor = conector()
+    if conexao:
+        try:
+            cursor.execute(
+              "INSERT INTO filmes(nome,origem,valor)VALUES(%s,%s,%s,%s)",
+              (nome,origem,valor)
+              )
+            conexao.commit()
+        except Exception as erro:
+            print(f"Erro ao cadastrar o filme {erro}")
+        finally:
+            cursor.close()
+            conexao.commit()
+        
+
 
