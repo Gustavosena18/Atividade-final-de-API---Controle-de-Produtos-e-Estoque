@@ -20,13 +20,13 @@ def criar_tabela():
             cursor.close()
             conexao.commit()
 
-def cadastrar_produtos(produtos,categoria,valor,nota):
+def cadastrar_produtos(nome,categoria,valor,nota):
     conexao, cursor = conector()
     if conexao:
         try:
             cursor.execute(
-              "INSERT INTO produtos(produtos,categoria,valor,nota)VALUES(%s,%s,%s,%s)",
-              (produtos,categoria,valor,nota)
+              "INSERT INTO produtos(nome,categoria,valor,nota)VALUES(%s,%s,%s,%s)",
+              (nome,categoria,valor,nota)
               )
             conexao.commit()
         except Exception as erro:
@@ -48,7 +48,12 @@ def listar_produtos():
             return []
         finally:
             cursor.close()
-            conexao.commit()
+            conexao.close()
+
+print(f"listar produtos{listar_produtos()}")
+produtos = listar_produtos()
+for i in produtos:
+    print(i)
 
 def atualizar_produtos(id_produtos,nova_nota):
     conexao, cursor = conector()
