@@ -64,8 +64,22 @@ def atualizar_produtos(id_produtos,nova_nota):
             cursor.close()
             conexao.commit()
 
+def deletar_produtos(id_produtos):
+    conexao, cursor = conector()
+    if conexao:
+        try:
+            cursor.execute(
+            "DELETE FROM produtos WHERE id = %s",(id_produtos,)
+            )
+            conexao.commit()
+        except Exception as erro:
+            print(f"Erro ao deletar o produtos {erro}")
+        finally:
+            cursor.close()
+            conexao.commit()
 
 
-d
+
+
 
 
